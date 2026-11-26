@@ -2,6 +2,15 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Collegamento API
+
+Quando saranno disponibili gli endpoint, copia `.env.example` in `.env.local` e imposta i due URL POST:
+
+- `VITE_CHAT_API_URL` riceve `{ "idMessage": "...", "message": "..." }`. `idMessage` viene generato con `crypto.randomUUID()`.
+- `VITE_CALENDAR_API_URL` riceve `{ "data": "YYYY-MM-DD" }` quando si seleziona un giorno. La risposta deve essere un array di `{ "priorita": "V" | "G" | "R", "data": "...", "titolo": "...", "briefing": "..." }`. Il titolo viene colorato in base alla priorità.
+
+Le richieste usano `Content-Type: application/json`. Se `VITE_CALENDAR_API_URL` non è impostato, il calendario mostra una risposta demo con una priorità V, G e R per il giorno selezionato. Il badge “Risposta simulata” la distingue dai dati reali. Con un endpoint configurato, gli errori HTTP e le risposte con formato non valido vengono mostrati senza sostituirli con dati demo.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
